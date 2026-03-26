@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelPlanner| Web-powered</title>
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Marked.js for markdown parsing -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="m22 2-7 20-4-9-9-4Z"/></svg>
+                </div>
+                <div class="logo-text">
+                    <h1>TravelPlanner<span class="accent-text">AI</span></h1>
+                    <p>Web-powered travel assistant</p>
+                </div>
+            </div>
+
+            <button id="new-chat-btn" class="new-chat-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                New Trip Plan
+            </button>
+
+            <div class="nav-section">
+                <h3>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+                    QUICK ASK
+                </h3>
+                <div class="quick-prompts">
+                    <button onclick="setText('Plan a 5-day solo trip to Tokyo for culture, food and tech')">Solo Tokyo 5 Days <span>></span></button>
+                    <button onclick="setText('7-day family trip to Paris in July, 2 adults 2 kids, budget?')">Family Paris 7 Days <span>></span></button>
+                    <button onclick="setText('4-day budget backpacker trip to Bali under $500')">Backpacker Bali 4 Days <span>></span></button>
+                    <button onclick="setText('10-day Europe trip covering Rome and London')">Europe Tour 10 Days <span>></span></button>
+                </div>
+            </div>
+
+            <div class="nav-section chat-history-section">
+                <h3>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    RECENT CHATS
+                </h3>
+                <div class="nav-list" id="history-list">
+                    <!-- Javascript will inject chat items here -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="nav-tabs">
+                    <div class="tab active">Chat</div>
+                    <div class="tab">Suggested Itineraries</div>
+                </div>
+                <div class="user-profile">
+                    <span class="status-dot"></span> active connection
+                </div>
+            </header>
+
+            <div class="chat-container" id="chat-view">
+                <div class="chat-history" id="chat-history">
+                    <!-- Welcome message -->
+                    <div class="message assistant welcome-msg">
+                        <div class="msg-content">
+                            Hey! Tell me your destination, duration, and preferences, and I'll plan a customized, heavily optimized trip for you using real-time internet data and pricing. Ask me anything.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-area">
+                    <form id="chat-form">
+                        <textarea id="user-input" placeholder="Plan a 3-day trip to..." rows="1"></textarea>
+                        <button type="submit" id="send-btn">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="suggested-container" id="suggested-view" style="display: none; padding: 40px; width: 100%; max-width: 900px; margin: 0 auto; overflow-y: auto;">
+                <h2 style="color: var(--primary-accent); margin-bottom: 24px; font-size: 1.5rem;">Suggested Itineraries</h2>
+                <div style="display: flex; gap: 24px; flex-wrap: wrap;">
+                    <div style="background: var(--bg-card); padding: 24px; border-radius: 16px; border: 1px solid var(--border-color); width: 300px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                        <h3 style="color: #fff; font-size: 1.1rem;">Kyoto Cultural Escape</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 12px; line-height: 1.5;">7 days exploring temples, ancient traditions, and world-class food in Japan.</p>
+                        <button onclick="document.querySelectorAll('.tab')[0].click(); setText('Plan a 7-day cultural trip to Kyoto, Japan')" style="margin-top: 20px; background: transparent; color: var(--primary-accent); border: 1px solid var(--primary-accent); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: 0.2s;" onmouseover="this.style.background='var(--primary-accent-dim)'" onmouseout="this.style.background='transparent'">Try this trip</button>
+                    </div>
+                    <div style="background: var(--bg-card); padding: 24px; border-radius: 16px; border: 1px solid var(--border-color); width: 300px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+                        <h3 style="color: #fff; font-size: 1.1rem;">Swiss Alps Adventure</h3>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 12px; line-height: 1.5;">5 days of hiking, scenic trains, and breathtaking mountain views in Switzerland.</p>
+                        <button onclick="document.querySelectorAll('.tab')[0].click(); setText('Plan a 5-day adventure trip to the Swiss Alps on a moderate budget')" style="margin-top: 20px; background: transparent; color: var(--primary-accent); border: 1px solid var(--primary-accent); padding: 8px 16px; border-radius: 8px; cursor: pointer; font-size: 0.85rem; font-weight: 500; transition: 0.2s;" onmouseover="this.style.background='var(--primary-accent-dim)'" onmouseout="this.style.background='transparent'">Try this trip</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="/static/script.js"></script>
+</body>
+</html>

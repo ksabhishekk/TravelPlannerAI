@@ -1,0 +1,105 @@
+2026-03-25 11:48:15,028 [INFO] [NEW REQUEST] Plan a 5-day trip to Tokyo for a solo traveler interested in culture, food, and technology. Include a cost estimate.
+2026-03-25 11:48:15,032 [INFO] [NODE] agent_node -- calling LLM
+2026-03-25 11:48:15,945 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-03-25 11:49:47,932 [INFO] [NEW REQUEST] Plan a 5-day trip to Tokyo for a solo traveler interested in culture, food, and technology. Include a cost estimate.
+2026-03-25 11:49:47,934 [INFO] [NODE] agent_node -- calling LLM
+2026-03-25 11:49:48,744 [INFO] HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-03-25 11:54:33,199 [INFO] [NEW REQUEST] Plan a 5-day trip to Tokyo for a solo traveler interested in culture, food, and technology. Include a cost estimate.
+2026-03-25 11:54:33,201 [INFO] [NODE] agent_node -- calling LLM
+2026-03-25 11:54:33,957 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-03-25 11:56:55,446 [INFO] [NEW REQUEST] Plan a 5-day trip to Tokyo for a solo traveler interested in culture, food, and technology. Include a cost estimate.
+2026-03-25 11:56:55,448 [INFO] [NODE] agent_node -- calling LLM
+2026-03-25 11:56:56,920 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-25 11:56:56,921 [INFO] Retrying request to /chat/completions in 0.485578 seconds
+2026-03-25 11:56:58,059 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-25 11:56:58,060 [INFO] Retrying request to /chat/completions in 0.940762 seconds
+2026-03-25 11:56:59,734 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-25 11:58:47,379 [INFO] [LLM] Trying model: meta-llama/llama-3.3-70b-instruct:free
+2026-03-25 11:58:49,158 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-25 11:58:49,167 [INFO] Retrying request to /chat/completions in 0.397336 seconds
+2026-03-25 11:58:50,335 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-25 11:58:50,343 [INFO] Retrying request to /chat/completions in 0.925152 seconds
+2026-03-25 11:58:51,886 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-25 11:58:51,889 [WARNING] [LLM] meta-llama/llama-3.3-70b-instruct:free rate-limited, trying next...
+2026-03-25 11:58:52,889 [INFO] [LLM] Trying model: google/gemma-3-27b-it:free
+2026-03-25 11:58:53,539 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-25 11:58:53,540 [INFO] Retrying request to /chat/completions in 0.461835 seconds
+2026-03-25 11:58:54,732 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-25 11:58:54,733 [INFO] Retrying request to /chat/completions in 0.958703 seconds
+2026-03-25 11:58:56,079 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2026-03-25 11:58:56,101 [WARNING] [LLM] google/gemma-3-27b-it:free rate-limited, trying next...
+2026-03-25 11:58:57,102 [INFO] [LLM] Trying model: meta-llama/llama-3.1-8b-instruct:free
+2026-03-25 11:58:57,275 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-03-25 11:58:57,312 [WARNING] [LLM] meta-llama/llama-3.1-8b-instruct:free error: Error code: 404 - {'error': {'message': 'No endpoints found for meta-llama/llama-3.1-8b-instruct:fre, trying next...
+2026-03-25 11:58:57,312 [INFO] [LLM] Trying model: openrouter/free
+2026-03-25 11:58:57,822 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-25 11:58:57,894 [INFO] [LLM] Model available: openrouter/free
+2026-03-25 11:58:57,901 [INFO] [NEW REQUEST] Plan a 5-day trip to Tokyo for a solo traveler interested in culture, food, and technology. Include a cost estimate.
+2026-03-25 11:58:57,902 [INFO] [NODE] agent_node -- calling LLM
+2026-03-25 11:58:59,053 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-25 11:59:33,550 [INFO] [AGENT] response type: AIMessage
+2026-03-25 11:59:33,552 [INFO] [TOOL] web_search <- 'Tokyo travel guide culture food technology 2023'
+2026-03-25 11:59:33,674 [INFO] Error in engine grokipedia: DDGSException("ConnectError: ConnectError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Tokyo%20travel%20guide%20culture%20food%20technology%202023)', 'https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Tokyo%20travel%20guide%20culture%20food%20technology%202023')")
+2026-03-25 11:59:34,603 [INFO] response: https://grokipedia.com/api/typeahead?query=Tokyo+travel+guide+culture+food+technology+2023&limit=1 200
+2026-03-25 11:59:34,868 [INFO] response: https://yandex.com/search/site/?text=Tokyo+travel+guide+culture+food+technology+2023&web=1&searchid=8424793 200
+2026-03-25 11:59:34,904 [INFO] [OBSERVATION] web_search -> In2023, theTokyoMetropolitan Government launched theTokyoGreen Biz Project, an initiative seeking to increase and preserve the city's greenery over the next 100 years, create an online map designed to increase collaboration between residents and the local government... TokyoHotelGuide. How to choose
+2026-03-25 11:59:34,905 [INFO] [NODE] agent_node -- calling LLM
+2026-03-25 11:59:40,653 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-25 11:59:41,397 [INFO] [AGENT] response type: AIMessage
+2026-03-25 11:59:41,400 [INFO] [TOOL] web_search <- 'Tokyo 5 day itinerary culture food technology attractions 2023'
+2026-03-25 11:59:41,407 [INFO] Error in engine grokipedia: DDGSException("ConnectError: ConnectError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Tokyo%205%20day%20itinerary%20culture%20food%20technology%20attractions%202023)', 'https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Tokyo%205%20day%20itinerary%20culture%20food%20technology%20attractions%202023')")
+2026-03-25 11:59:42,865 [INFO] response: https://www.mojeek.com/search?q=Tokyo+5+day+itinerary+culture+food+technology+attractions+2023 200
+2026-03-25 11:59:43,003 [INFO] response: https://grokipedia.com/api/typeahead?query=Tokyo+5+day+itinerary+culture+food+technology+attractions+2023&limit=1 200
+2026-03-25 11:59:43,007 [INFO] [OBSERVATION] web_search -> Tripadvisor gives a Travelers’ Choice award to accommodations,attractionsand restaurants that consistently earn great reviews from travelers and ... ...TokyoNational Museum: It’s huge, but you can take in ... Finish yourdayat Yoshinoya with a donburi (rice bowl dish), the perfect comfortfood. Japan 
+2026-03-25 11:59:43,008 [INFO] [NODE] agent_node -- calling LLM
+2026-03-25 11:59:48,741 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-25 11:59:49,631 [INFO] [AGENT] response type: AIMessage
+2026-03-25 11:59:49,635 [INFO] [TOOL] web_search <- 'Tokyo best cultural attractions temples museums 2023'
+2026-03-25 11:59:49,655 [INFO] Error in engine grokipedia: DDGSException("ConnectError: ConnectError('error sending request for url (https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Tokyo%20best%20cultural%20attractions%20temples%20museums%202023)', 'https://wt.wikipedia.org/w/api.php?action=opensearch&profile=fuzzy&limit=1&search=Tokyo%20best%20cultural%20attractions%20temples%20museums%202023')")
+2026-03-25 11:59:50,704 [INFO] response: https://grokipedia.com/api/typeahead?query=Tokyo+best+cultural+attractions+temples+museums+2023&limit=1 200
+2026-03-25 11:59:50,998 [INFO] response: https://search.brave.com/search?q=Tokyo+best+cultural+attractions+temples+museums+2023&source=web&tf=py 200
+2026-03-25 11:59:51,025 [INFO] [OBSERVATION] web_search -> 7 February 2026 -Nearby head up to the 8th floor of the Asakusa Culture Tourist Information Centre opposite Asakusa Station for free views of the Tokyo Skytree (the world’s tallest tower) and the Nakamise shopping street leading to Sensoji. Details: Take the Ginza subway line to Asakusa. Entrance is
+2026-03-25 11:59:51,025 [INFO] [NODE] agent_node -- calling LLM
+2026-03-25 11:59:52,426 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-25 12:00:08,544 [INFO] [AGENT] response type: AIMessage
+2026-03-25 12:00:08,545 [INFO] [TOOL] cost_estimator <- 'Tokyo, 5'
+2026-03-25 12:00:08,545 [INFO] [OBSERVATION] cost_estimator -> {
+  "destination": "Tokyo",
+  "duration_days": 5,
+  "daily_hotel_usd": 120,
+  "daily_food_usd": 50,
+  "daily_transport_usd": 25,
+  "daily_activities_usd": 35,
+  "daily_total_usd": 230,
+  "accommodation_total": 600,
+  "food_total": 250,
+  "transport_total": 125,
+  "activities_total": 175,
+  "estimated_flights": 800,
+  "grand_total_usd": 1950
+}
+2026-03-25 12:00:08,546 [INFO] [NODE] agent_node -- calling LLM
+2026-03-25 12:00:10,015 [INFO] HTTP Request: POST https://openrouter.ai/api/v1/chat/completions "HTTP/1.1 200 OK"
+2026-03-25 12:01:01,326 [INFO] [AGENT] response type: AIMessage
+2026-03-25 12:01:01,326 [INFO] [STEP 1] Tool=web_search | Input={'query': 'Tokyo travel guide culture food technology 2023'}
+2026-03-25 12:01:01,326 [INFO] [OBSERVATION] In2023, theTokyoMetropolitan Government launched theTokyoGreen Biz Project, an initiative seeking to increase and preserve the city's greenery over the next 100 years, create an online map designed to increase collaboration between residents and the local government... TokyoHotelGuide. How to choose the best places to stay inTokyo.Show this message and return your Kimono the next day for FREE for 
+2026-03-25 12:01:01,327 [INFO] [STEP 2] Tool=web_search | Input={'query': 'Tokyo 5 day itinerary culture food technology attractions 2023'}
+2026-03-25 12:01:01,327 [INFO] [OBSERVATION] Tripadvisor gives a Travelers’ Choice award to accommodations,attractionsand restaurants that consistently earn great reviews from travelers and ... ...TokyoNational Museum: It’s huge, but you can take in ... Finish yourdayat Yoshinoya with a donburi (rice bowl dish), the perfect comfortfood. Japan Panoramic Tours’ alldayTokyotour was comprehensive & memorable! From panoramic vistas of the entire 
+2026-03-25 12:01:01,327 [INFO] [STEP 3] Tool=web_search | Input={'query': 'Tokyo best cultural attractions temples museums 2023'}
+2026-03-25 12:01:01,327 [INFO] [OBSERVATION] 7 February 2026 -Nearby head up to the 8th floor of the Asakusa Culture Tourist Information Centre opposite Asakusa Station for free views of the Tokyo Skytree (the world’s tallest tower) and the Nakamise shopping street leading to Sensoji. Details: Take the Ginza subway line to Asakusa. Entrance is free and the temple grounds are always open. The Ota Memorial Museum in Harajuku is a small gallery
+2026-03-25 12:01:01,327 [INFO] [STEP 4] Tool=cost_estimator | Input={'destination_and_days': 'Tokyo, 5'}
+2026-03-25 12:01:01,327 [INFO] [OBSERVATION] {
+  "destination": "Tokyo",
+  "duration_days": 5,
+  "daily_hotel_usd": 120,
+  "daily_food_usd": 50,
+  "daily_transport_usd": 25,
+  "daily_activities_usd": 35,
+  "daily_total_usd": 230,
+  "accommodation_total": 600,
+  "food_total": 250,
+  "transport_total": 125,
+  "activities_total": 175,
+  "estimated_flights": 800,
+  "grand_total_usd": 1950
+}
